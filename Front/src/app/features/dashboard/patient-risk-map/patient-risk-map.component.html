@@ -1,0 +1,54 @@
+<div class="map-card">
+
+  <!-- Card Header -->
+  <div class="map-header">
+    <div class="map-title-group">
+      <h2 class="map-title">Patient Risk Map</h2>
+      <span class="map-subtitle">Tunis, Tunisia — real-time risk heatmap</span>
+    </div>
+
+    @if (worseningCount > 0) {
+      <div class="worsening-badge" id="worsening-alert-badge">
+        <span class="badge-dot"></span>
+        {{ worseningCount }} worsening patient{{ worseningCount > 1 ? 's' : '' }}
+      </div>
+    }
+  </div>
+
+  <!-- Map container -->
+  <div class="map-wrapper">
+
+    <!-- Loading overlay -->
+    @if (isLoading()) {
+      <div class="map-overlay" id="map-loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading patient data…</p>
+      </div>
+    }
+
+    <!-- Error state -->
+    @if (error()) {
+      <div class="map-overlay map-error" id="map-error-overlay">
+        <span class="error-icon">⚠️</span>
+        <p>{{ error() }}</p>
+      </div>
+    }
+
+    <!-- Leaflet map -->
+    <div #mapContainer id="patient-risk-map" class="leaflet-map"></div>
+
+  </div>
+
+  <!-- Legend -->
+  <div class="map-legend" id="map-legend">
+    <span class="legend-label">Legend:</span>
+    @for (item of legend; track item.label) {
+      <div class="legend-item">
+        <span class="legend-dot" [style.background]="item.color"></span>
+        <span>{{ item.label }}</span>
+      </div>
+    }
+    <span class="legend-count">{{ patients().length }} patient{{ patients().length !== 1 ? 's' : '' }} mapped</span>
+  </div>
+
+</div>
